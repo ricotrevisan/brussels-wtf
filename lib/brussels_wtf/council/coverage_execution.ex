@@ -220,7 +220,7 @@ defmodule BrusselsWtf.Council.CoverageExecution do
           metadata.usage,
           reservation,
           duration_ms,
-          failure_details(reason)
+          failure_details(reason, metadata)
         )
 
       {:error, reason, usage} when is_map(usage) ->
@@ -235,7 +235,7 @@ defmodule BrusselsWtf.Council.CoverageExecution do
           usage,
           reservation,
           duration_ms,
-          failure_details(reason)
+          failure_details(reason, metadata)
         )
 
       _unexpected ->
@@ -430,8 +430,8 @@ defmodule BrusselsWtf.Council.CoverageExecution do
   defp carried_provenance(metadata, :translation),
     do: Map.get(metadata, :translation_carried_provenance, [])
 
-  defp failure_details(reason) do
-    classification = classify_failure(reason)
+  defp failure_details(reason, metadata) do
+    classification = classify_failure(reason, metadata)
 
     safe_details =
       case reason do
@@ -451,12 +451,18 @@ defmodule BrusselsWtf.Council.CoverageExecution do
   defp safe_detail(value) when is_atom(value), do: Atom.to_string(value)
   defp safe_detail(_value), do: "redacted"
 
-  # Out of provider credit: not a content failure and not worth a blind retry. The
-  # publication path reports it once and the credit check resumes the page.
-  defp classify_failure({:provider_http_error, %{http_status: 402}}),
-    do: "provider_credit_exhausted"
+  # Out of provider credit: only OpenRouter has the balance-recovery monitor; other
+  # providers keep HTTP 402 on the normal processor-failure path.
+  defp classify_failure(
+         {:provider_http_error, %{http_status: 402}},
+         %{provider_category: "openrouter"}
+       ),
+       do: "provider_credit_exhausted"
 
-  defp classify_failure(reason) when is_atom(reason), do: Atom.to_string(reason)
-  defp classify_failure({kind, _details}) when is_atom(kind), do: Atom.to_string(kind)
-  defp classify_failure(_reason), do: "coverage_processor_failure"
+  defp classify_failure(reason, _metadata) when is_atom(reason), do: Atom.to_string(reason)
+
+  defp classify_failure({kind, _details}, _metadata) when is_atom(kind),
+    do: Atom.to_string(kind)
+
+  defp classify_failure(_reason, _metadata), do: "coverage_processor_failure"
 end
