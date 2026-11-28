@@ -70,7 +70,7 @@ Code.eval_file(Application.app_dir(:brussels_wtf, "priv/ops/agenda_to_page_score
 
 ## Processor configuration
 
-Coverage generation is selected independently of extraction and normalization. `COVERAGE_PROCESSOR=recorded` (the default) uses `RecordedCorpusCoverage` for the sealed historic and September selections. Those contracts match the complete source-backed publication input; source drift fails closed instead of receiving stale prose. `COVERAGE_PROCESSOR=openrouter` selects the network-backed provider described below. Ordinary tests use controlled HTTP responses and make no paid or nondeterministic calls. Selecting OpenRouter does not replace the recorded normalizer or make arbitrary new PDFs supported.
+Coverage generation is selected independently of extraction and normalization. `COVERAGE_PROCESSOR=recorded` (the default) uses `RecordedCorpusCoverage` for the sealed historic and September selections. Those contracts match the complete source-backed publication input; source drift fails closed instead of receiving stale prose. `COVERAGE_PROCESSOR=openrouter` selects the OpenRouter provider described below. `COVERAGE_PROCESSOR=openai_compatible` targets an operator-managed OpenAI-compatible chat-completions endpoint (such as the tailnet `pi-inference` gateway on `lab`). Ordinary tests use controlled HTTP responses and make no paid or nondeterministic calls. Selecting a network processor does not replace the recorded normalizer or make arbitrary new PDFs supported.
 
 
 ### Paid retries and stranded pages
@@ -238,3 +238,30 @@ The dev key authenticated successfully. The staged adapter completed canonical F
 ### Batched dev smoke — 2026-10-18
 
 The real adapter generated FR/NL/EN for the Ixelles 270 publication input (72 items, 116 KB): the meeting whose production runs failed with `input_too_large`. Each locale used 9 batches, and FR also made the page call. Every call was served by `deepseek/deepseek-v4.1-flash` (Decart or Sail Research) with no fallback, timeout or invalid output. Wall time was 89 s for FR, 96 s for NL and 65 s for EN. Actual provider cost was $0.0115 + $0.0117 + $0.0102 = $0.0334, and the ledger charged 2 cents per operation. All bundles passed the generation contract; nothing was published. An earlier run with `json_object` output and price-first routing failed NL validation (the extra `"type"` key) and had three 90-second timeouts; that run led to the strict schema and throughput ordering above. No production configuration, publication or regeneration was performed.
+
+## OpenAI-compatible gateway inference
+
+`COVERAGE_PROCESSOR=openai_compatible` uses `BrusselsWtf.Processors.OpenAICompatibleCoverage` with the same deterministic item batching, strict `json_schema` contract, evidence checks, and FR/NL/EN atomic publication gates as OpenRouter, while settling calls at zero provider cost and skipping OpenRouter credit checks. Endpoints must echo the exact requested `model` identifier in the response so provenance stays bounded by the configured `COVERAGE_MODELS` allowlist.
+
+Required Coolify variables in `paid` mode:
+
+- `COVERAGE_PROCESSOR=openai_compatible`
+- `COVERAGE_GENERATION_MODE=paid`
+- `COVERAGE_ENDPOINT_URL`: e.g. `https://<tailnet-host>:8467/v1/chat/completions`
+- `COVERAGE_API_KEY`: secret bearer token for the gateway (never committed or logged)
+
+Optional variables:
+
+- `COVERAGE_MODELS`: comma-separated ordered model chain (default `opencode-go/deepseek-v4.1-flash,opencode-go/deepseek-v4-flash`)
+- `COVERAGE_CONCURRENCY`: `1..4`, default `2`
+- `COVERAGE_TIMEOUT_MS`: `5000..600000`, default `120000`
+- `COVERAGE_MONTHLY_BUDGET_CENTS`: unset (recommended ledger-only mode, ADR 0007)
+
+Opt-in live contract check (3 bounded calls on real Ixelles 269 items, never publishes):
+
+```bash
+COVERAGE_ENDPOINT_URL=https://<tailnet-host>:8467/v1/chat/completions \
+COVERAGE_API_KEY="<gateway-bearer-token>" \
+  ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=_live \
+  mix test --include external test/contracts/openai_compatible_live_test.exs
+```

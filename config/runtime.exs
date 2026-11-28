@@ -47,7 +47,10 @@ if config_env() in [:dev, :prod] do
   coverage = BrusselsWtf.Processors.CoverageRuntime.load()
   config :brussels_wtf, :coverage_generation, coverage.generation
   config :brussels_wtf, :coverage_processor, coverage.processor
-  config :brussels_wtf, BrusselsWtf.Processors.OpenRouterCoverage, coverage.provider_config
+
+  if coverage.provider_config != [] do
+    config :brussels_wtf, coverage.processor, coverage.provider_config
+  end
 end
 
 if config_env() in [:dev, :prod] do
