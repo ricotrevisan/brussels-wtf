@@ -18,6 +18,7 @@ defmodule BrusselsWtfWeb.PublicSitemap do
     /coverage/decisions
     /coverage/contested-votes
     /mandates
+    /notes/housing-wealth
   )
 
   def xml do

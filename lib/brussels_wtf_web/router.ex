@@ -64,6 +64,7 @@ defmodule BrusselsWtfWeb.Router do
 
     dstar("/coverage", PublicationInfoPage)
     dstar("/about", PublicationInfoPage)
+    dstar("/notes/housing-wealth", HousingWealthNotePage)
     dstar("/", TimelinePage)
     dstar("/coverage/coming-up", TimelinePage)
     dstar("/coverage/awaiting-outcome", TimelinePage)

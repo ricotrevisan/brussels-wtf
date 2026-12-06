@@ -76,6 +76,14 @@ defmodule BrusselsWtfWeb.PublicDescription do
       "nl" =>
         "Openbare mandaten in de gemeenteraden, vastgesteld op basis van officiële bronnen.",
       "en" => "Public mandates on municipal councils, established from official sources."
+    },
+    housing_wealth_note: %{
+      "fr" =>
+        "Prix des maisons belges face au patrimoine, aux sociétés de management et aux taxes communales (Statbel 2024–2026).",
+      "nl" =>
+        "Belgische huizenprijzen afgezet tegen vermogen, managementvennootschappen en gemeentebelastingen (Statbel 2024–2026).",
+      "en" =>
+        "Belgian municipal house prices measured against wealth, management companies, and local tax rates (Statbel 2024–2026)."
     }
   }
 
