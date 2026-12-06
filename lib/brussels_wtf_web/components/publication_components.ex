@@ -29,6 +29,12 @@ defmodule BrusselsWtfWeb.PublicationComponents do
               :about
             )}</a>
           </li>
+          <li>
+            <a
+              href={"/notes/housing-wealth?lang=#{@locale}"}
+              class="inline-flex min-h-11 items-center underline"
+            >{copy(@locale, :housing_wealth_note)}</a>
+          </li>
         </ul>
       </div>
     </footer>
@@ -84,6 +90,7 @@ defmodule BrusselsWtfWeb.PublicationComponents do
           "Council agendas, votes and decisions from Ixelles, Uccle, Forest and the City of Brussels, in French, Dutch and English. Published items link to the official municipal document, and AI-written or machine-translated text is labelled.",
         coverage: "Coverage and source checks",
         about: "About and corrections",
+        housing_wealth_note: "Note: Belgian housing, wealth & tax",
         correct: "Report an error in this item",
         private:
           "Your report goes privately to editorial review. It does not change the published page automatically. Contact details are optional and never published.",
@@ -96,6 +103,7 @@ defmodule BrusselsWtfWeb.PublicationComponents do
           "Ordres du jour, votes et décisions des conseils d’Ixelles, Uccle, Forest et de la Ville de Bruxelles, en français, néerlandais et anglais. Les points publiés renvoient au document communal officiel, et les textes rédigés par IA ou traduits automatiquement sont signalés.",
         coverage: "Couverture et vérification des sources",
         about: "À propos et corrections",
+        housing_wealth_note: "Note : immobilier, patrimoine et fiscalité",
         correct: "Signaler une erreur dans ce point",
         private:
           "Votre signalement est transmis à la rédaction en privé. Il ne modifie pas automatiquement la page publiée. Vos coordonnées sont facultatives et ne sont jamais publiées.",
@@ -108,6 +116,7 @@ defmodule BrusselsWtfWeb.PublicationComponents do
           "Agenda’s, stemmingen en besluiten van de gemeenteraden van Elsene, Ukkel, Vorst en de Stad Brussel, in het Frans, Nederlands en Engels. Gepubliceerde punten verwijzen naar het officiële gemeentelijke document, en door AI geschreven of machinaal vertaalde tekst wordt vermeld.",
         coverage: "Dekking en broncontroles",
         about: "Over de site en correcties",
+        housing_wealth_note: "Notitie: wonen, vermogen en belastingen",
         correct: "Een fout in dit punt melden",
         private:
           "Uw melding gaat privé naar de redactie. Ze wijzigt de gepubliceerde pagina niet automatisch. Contactgegevens zijn optioneel en worden nooit gepubliceerd.",

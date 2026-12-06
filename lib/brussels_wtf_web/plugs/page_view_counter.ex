@@ -23,6 +23,7 @@ defmodule BrusselsWtfWeb.Plugs.PageViewCounter do
     /coverage/decisions
     /coverage/contested-votes
     /mandates
+    /notes/housing-wealth
     /meetings/:commune/:municipal_id
     /dossiers/:slug
     /companies/:enterprise_number

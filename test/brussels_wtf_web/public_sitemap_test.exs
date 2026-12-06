@@ -80,6 +80,7 @@ defmodule BrusselsWtfWeb.PublicSitemapTest do
           "/coverage/decisions",
           "/coverage/contested-votes",
           "/mandates",
+          "/notes/housing-wealth",
           "/meetings/ixelles/267"
         ],
         locale <- ~w(fr nl en) do
